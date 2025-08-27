@@ -1,0 +1,201 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+:root {
+  /* Updated color tokens for futuristic cyberpunk theme */
+  --background: #0f172a; /* Dark Navy */
+  --foreground: #ffffff; /* White */
+  --card: rgba(30, 41, 59, 0.8); /* Glassmorphic dark slate with transparency */
+  --card-foreground: #ffffff; /* White text on cards */
+  --popover: rgba(30, 41, 59, 0.9); /* Popover background */
+  --popover-foreground: #ffffff; /* Text on popovers */
+  --primary: #3b82f6; /* Electric Blue */
+  --primary-foreground: #ffffff; /* Text on primary elements */
+  --secondary: #d946ef; /* Magenta */
+  --secondary-foreground: #ffffff; /* Text on secondary elements */
+  --muted: rgba(255, 255, 255, 0.5); /* Muted text */
+  --muted-foreground: #94a3b8; /* Slate gray for muted text */
+  --accent: #84cc16; /* Lime */
+  --accent-foreground: #0f172a; /* Dark text on accent elements */
+  --destructive: #dc2626; /* Red for errors */
+  --destructive-foreground: #ffffff; /* Text on destructive elements */
+  --border: rgba(255, 255, 255, 0.2); /* Glassmorphic borders */
+  --input: rgba(30, 41, 59, 0.6); /* Input fields */
+  --ring: rgba(59, 130, 246, 0.5); /* Electric blue focus ring */
+  --chart-1: #3b82f6; /* Electric Blue */
+  --chart-2: #d946ef; /* Magenta */
+  --chart-3: #84cc16; /* Lime */
+  --chart-4: #dc2626; /* Red */
+  --chart-5: #fbbf24; /* Amber */
+  --radius: 0.75rem; /* Increased corner rounding for modern look */
+  --sidebar: rgba(15, 23, 42, 0.8); /* Sidebar background */
+  --sidebar-foreground: #ffffff; /* Sidebar text */
+  --sidebar-primary: #3b82f6; /* Sidebar primary color */
+  --sidebar-primary-foreground: #ffffff; /* Text on primary sidebar elements */
+  --sidebar-accent: #d946ef; /* Sidebar accent */
+  --sidebar-accent-foreground: #ffffff; /* Text on sidebar accent */
+  --sidebar-border: rgba(255, 255, 255, 0.2); /* Sidebar border */
+  --sidebar-ring: rgba(59, 130, 246, 0.5); /* Sidebar focus ring */
+
+  /* Added custom neon glow variables for cyberpunk effects */
+  --neon-blue: #3b82f6;
+  --neon-magenta: #d946ef;
+  --neon-lime: #84cc16;
+  --glass-bg: rgba(30, 41, 59, 0.1);
+  --glass-border: rgba(255, 255, 255, 0.1);
+}
+
+.dark {
+  /* Dark mode uses same futuristic theme */
+  --background: #0f172a;
+  --foreground: #ffffff;
+  --card: rgba(30, 41, 59, 0.8);
+  --card-foreground: #ffffff;
+  --popover: rgba(30, 41, 59, 0.9);
+  --popover-foreground: #ffffff;
+  --primary: #3b82f6;
+  --primary-foreground: #ffffff;
+  --secondary: #d946ef;
+  --secondary-foreground: #ffffff;
+  --muted: rgba(255, 255, 255, 0.5);
+  --muted-foreground: #94a3b8;
+  --accent: #84cc16;
+  --accent-foreground: #0f172a;
+  --destructive: #dc2626;
+  --destructive-foreground: #ffffff;
+  --border: rgba(255, 255, 255, 0.2);
+  --input: rgba(30, 41, 59, 0.6);
+  --ring: rgba(59, 130, 246, 0.5);
+  --chart-1: #3b82f6;
+  --chart-2: #d946ef;
+  --chart-3: #84cc16;
+  --chart-4: #dc2626;
+  --chart-5: #fbbf24;
+  --sidebar: rgba(15, 23, 42, 0.8);
+  --sidebar-foreground: #ffffff;
+  --sidebar-primary: #3b82f6;
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: #d946ef;
+  --sidebar-accent-foreground: #ffffff;
+  --sidebar-border: rgba(255, 255, 255, 0.2);
+  --sidebar-ring: rgba(59, 130, 246, 0.5);
+}
+
+@theme inline {
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
+    /* Added cyberpunk background gradient */
+    background: linear-gradient(135deg, #0f172a 0%, #1e293b 50%, #0f172a 100%);
+    min-height: 100vh;
+  }
+}
+
+/* Added custom cyberpunk animations and effects */
+@keyframes neon-pulse {
+  0%,
+  100% {
+    box-shadow: 0 0 5px var(--neon-blue), 0 0 10px var(--neon-blue), 0 0 15px var(--neon-blue);
+  }
+  50% {
+    box-shadow: 0 0 10px var(--neon-blue), 0 0 20px var(--neon-blue), 0 0 30px var(--neon-blue);
+  }
+}
+
+@keyframes neon-glow {
+  0%,
+  100% {
+    filter: drop-shadow(0 0 5px var(--neon-blue));
+  }
+  50% {
+    filter: drop-shadow(0 0 15px var(--neon-blue));
+  }
+}
+
+@keyframes float {
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+@keyframes slide-up {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.neon-pulse {
+  animation: neon-pulse 2s ease-in-out infinite;
+}
+
+.neon-glow {
+  animation: neon-glow 2s ease-in-out infinite;
+}
+
+.float {
+  animation: float 3s ease-in-out infinite;
+}
+
+.slide-up {
+  animation: slide-up 0.5s ease-out;
+}
+
+.glassmorphism {
+  background: var(--glass-bg);
+  backdrop-filter: blur(10px);
+  border: 1px solid var(--glass-border);
+}
